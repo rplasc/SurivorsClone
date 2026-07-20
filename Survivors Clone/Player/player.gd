@@ -360,9 +360,13 @@ func death():
 	tween.tween_property(deathPanel, "position", Vector2(220,50), 3.0).set_trans(Tween.TRANS_QUINT).set_ease(Tween.EASE_OUT)
 	tween.play()
 	if time >= 300:
+		var green = Color(0.174, 0.477, 0.219)
+		lblResult.set("theme_override_colors/font_color", green)
 		lblResult.text = "You Win"
 		sndVictory.play()
 	else:
+		var red = Color(0.741, 0.192, 0.22)
+		lblResult.set("theme_override_colors/font_color", red)
 		lblResult.text = "You Lose"
 		sndLose.play()
 

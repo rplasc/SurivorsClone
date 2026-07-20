@@ -44,5 +44,16 @@ func remove_from_list(object):
 	if hit_once_array.has(object):
 		hit_once_array.erase(object)
 
+# Restore to a fresh state when the owner is reused from the object pool.
+# Disconnects and clears any HitOnce tracking so a reused attacker can hit again.
+func reset():
+	for area in hit_once_array:
+		if is_instance_valid(area) and area.has_signal("remove_from_array"):
+			if area.is_connected("remove_from_array", Callable(self, "remove_from_list")):
+				area.disconnect("remove_from_array", Callable(self, "remove_from_list"))
+	hit_once_array.clear()
+	disableTimer.stop()
+	collision.set_deferred("disabled", false)
+
 func _on_disable_timer_timeout() -> void:
 	collision.call_deferred("set", "disabled", false)

@@ -10,6 +10,15 @@ var paths = 1
 var attack_size = 1.0
 var attack_speed = 4.0
 
+# Per-level stats. hp/speed are constant; attack_size and attack_speed derive from
+# the player's spell modifiers, so they are computed in update_javelin().
+const LEVELS = {
+	1: {"damage": 10, "knockback_amount": 100, "paths": 1},
+	2: {"damage": 10, "knockback_amount": 100, "paths": 2},
+	3: {"damage": 10, "knockback_amount": 100, "paths": 3},
+	4: {"damage": 15, "knockback_amount": 120, "paths": 3},
+}
+
 var target = Vector2.ZERO
 var target_array = []
 
@@ -35,40 +44,15 @@ func _ready():
 	
 func update_javelin():
 	level = player.javelin_level
-	match level:
-		1:
-			hp = 9999
-			speed = 200.0
-			damage = 10
-			knockback_amount = 100
-			paths = 1
-			attack_size = 1.0 * (1 + player.spell_size)
-			attack_speed = 5.0 * (1 - player.spell_cooldown)
-		2:
-			hp = 9999
-			speed = 200.0
-			damage = 10
-			knockback_amount = 100
-			paths = 2
-			attack_size = 1.0 * (1 + player.spell_size)
-			attack_speed = 5.0 * (1 - player.spell_cooldown)
-		3:
-			hp = 9999
-			speed = 200.0
-			damage = 10
-			knockback_amount = 100
-			paths = 3
-			attack_size = 1.0 * (1 + player.spell_size)
-			attack_speed = 5.0 * (1 - player.spell_cooldown)
-		4:
-			hp = 9999
-			speed = 200.0
-			damage = 15
-			knockback_amount = 120
-			paths = 3
-			attack_size = 1.0 * (1 + player.spell_size)
-			attack_speed = 5.0 * (1 - player.spell_cooldown)
-			
+	var stats = LEVELS.get(level, LEVELS[1])
+	hp = 9999
+	speed = 200.0
+	damage = stats["damage"]
+	knockback_amount = stats["knockback_amount"]
+	paths = stats["paths"]
+	attack_size = 1.0 * (1 + player.spell_size)
+	attack_speed = 5.0 * (1 - player.spell_cooldown)
+
 	scale = Vector2(1.0, 1.0) * attack_size
 	attackTimer.wait_time = attack_speed
 

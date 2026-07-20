@@ -76,6 +76,9 @@ var enemy_close = []
 signal playerdeath
 
 func _ready():
+	# Start each run with a clean pool - parked nodes from a previous run cache
+	# references (player/loot) that are invalid after a scene reload.
+	Pool.clear_all()
 	upgrade_character("icespear1")
 	attack()
 	set_expbar(experience, calculate_experiencecap())
@@ -129,11 +132,12 @@ func _on_ice_spear_timer_timeout() -> void:
 
 func _on_ice_spear_attack_timer_timeout() -> void:
 	if icespear_ammo > 0:
-		var icespear_attack = iceSpear.instantiate()
+		var icespear_attack = Pool.acquire(iceSpear)
 		icespear_attack.position = position
 		icespear_attack.target = get_random_target()
 		icespear_attack.level = icespear_level
 		add_child(icespear_attack)
+		icespear_attack.pool_reset()
 		icespear_ammo -= 1
 		if icespear_ammo > 0:
 			iceSpearAttackTimer.start()
@@ -146,11 +150,12 @@ func _on_tornado_timer_timeout() -> void:
 
 func _on_tornado_attack_timer_timeout() -> void:
 	if tornado_ammo > 0:
-		var tornado_attack = tornado.instantiate()
+		var tornado_attack = Pool.acquire(tornado)
 		tornado_attack.position = position
 		tornado_attack.last_movement = last_movement
 		tornado_attack.level = tornado_level
 		add_child(tornado_attack)
+		tornado_attack.pool_reset()
 		tornado_ammo -= 1
 		if tornado_ammo > 0:
 			tornadoAttackTimer.start()
@@ -206,7 +211,7 @@ func calculate_experience(gem_exp):
 	else:
 		experience += collected_experience
 		collected_experience = 0
-	
+
 	set_expbar(experience, exp_required)
 
 func calculate_experiencecap():
@@ -327,13 +332,9 @@ func get_random_item():
 
 func change_time(argtime = 0):
 	time = argtime
-	var get_m = int(time/60.0)
+	var get_m = int(time / 60.0)
 	var get_s = time % 60
-	if get_m < 10:
-		get_m = str(0, get_m)
-	if get_s < 10:
-		get_s = str(0, get_s)
-	lblTimer.text = str(get_m, ":", get_s)
+	lblTimer.text = "%02d:%02d" % [get_m, get_s]
 
 func adjust_gui_collection(upgrade):
 	var get_upgraded_displayname = UpgradeDb.UPGRADES[upgrade]["displayname"]

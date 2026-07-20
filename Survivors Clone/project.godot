@@ -22,6 +22,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 UpgradeDb="*uid://8ybbutog6psh"
+Pool="*res://Utility/object_pool.gd"
 
 [display]
 

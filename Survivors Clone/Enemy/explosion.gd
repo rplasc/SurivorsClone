@@ -1,9 +1,12 @@
 extends Sprite2D
 
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+# Per-spawn init. Called by the spawner for both fresh and reused (pooled) nodes.
+func pool_reset() -> void:
+	visible = true
+	$snd_explosion.play()
+	$AnimationPlayer.stop()
 	$AnimationPlayer.play("explode")
 
 func _on_animation_player_animation_finished(_anim_name: StringName) -> void:
-	queue_free()
+	Pool.release(self)

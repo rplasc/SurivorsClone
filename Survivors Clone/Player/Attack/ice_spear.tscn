@@ -26,12 +26,10 @@ texture = ExtResource("2_cq1uu")
 [node name="Timer" type="Timer" parent="." unique_id=1805953357]
 wait_time = 10.0
 one_shot = true
-autostart = true
 
 [node name="snd_play" type="AudioStreamPlayer" parent="." unique_id=516906538]
 stream = ExtResource("3_cq1uu")
 volume_db = -10.0
 pitch_scale = 5.0
-autoplay = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

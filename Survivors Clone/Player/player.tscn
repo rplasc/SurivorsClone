@@ -141,7 +141,6 @@ texture_progress = ExtResource("9_x3vf3")
 [node name="LevelUp" type="Panel" parent="GUILayer/GUI" unique_id=1738336821]
 unique_name_in_owner = true
 process_mode = 2
-visible = false
 layout_mode = 0
 offset_left = 800.0
 offset_top = 50.0
@@ -152,6 +151,7 @@ offset_bottom = 300.0
 layout_mode = 0
 offset_right = 200.0
 offset_bottom = 50.0
+theme_override_colors/font_color = Color(0.7366825, 0.57202655, 0.08938377, 1)
 theme_override_fonts/font = ExtResource("6_fhl08")
 text = "Level Up !"
 horizontal_alignment = 1

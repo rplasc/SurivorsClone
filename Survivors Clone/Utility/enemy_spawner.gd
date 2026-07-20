@@ -1,6 +1,8 @@
 extends Node2D
 
 
+const SIDES = ["up", "down", "right", "left"]
+
 @export var spawns: Array[Spawn_info] = []
 
 @onready var player = get_tree().get_first_node_in_group("player")
@@ -19,9 +21,10 @@ func _on_timer_timeout() -> void:
 				i.spawn_delay_counter = 0
 				var counter = 0
 				while counter < i.enemy_num:
-					var enemy_spawn = i.enemy.instantiate()
+					var enemy_spawn = Pool.acquire(i.enemy)
 					enemy_spawn.global_position = get_random_position()
 					add_child(enemy_spawn)
+					enemy_spawn.pool_reset()
 					counter += 1
 	emit_signal("changeTime", time)
 					
@@ -31,7 +34,7 @@ func get_random_position():
 	var top_right = Vector2(player.global_position.x + vpr.x/2, player.global_position.y - vpr.y/2)
 	var bottom_left = Vector2(player.global_position.x - vpr.x/2, player.global_position.y + vpr.y/2)
 	var bottom_right = Vector2(player.global_position.x + vpr.x/2, player.global_position.y + vpr.y/2)
-	var pos_side = ["up","down","right","left"].pick_random()
+	var pos_side = SIDES.pick_random()
 	var spawn_pos1 = Vector2.ZERO
 	var spawn_pos2 = Vector2.ZERO
 	

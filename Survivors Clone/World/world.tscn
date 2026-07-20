@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://co2f4esdehur"]
+
+[ext_resource type="Texture2D" uid="uid://carldo6vnvoos" path="res://Textures/dirt_full_new.png" id="1_62w18"]
+[ext_resource type="PackedScene" uid="uid://dfvxf8b50pr3u" path="res://Player/player.tscn" id="2_8a836"]
+[ext_resource type="PackedScene" uid="uid://bd328vods7y4u" path="res://Utility/enemy_spawner.tscn" id="3_j8job"]
+[ext_resource type="Script" uid="uid://cabh720n5vqol" path="res://Utility/spawn_info.gd" id="4_w47uh"]
+[ext_resource type="PackedScene" uid="uid://bsyivbhmscvqk" path="res://Enemy/enemy_kolbold_weak.tscn" id="5_lo5ox"]
+[ext_resource type="PackedScene" uid="uid://co8cgyg00x05f" path="res://Enemy/enemy_kolbold_strong.tscn" id="6_h2aik"]
+[ext_resource type="PackedScene" uid="uid://q0472saa0d3g" path="res://Enemy/enemy_cyclops.tscn" id="7_0wqet"]
+[ext_resource type="PackedScene" uid="uid://1pkgvq4oit6b" path="res://Enemy/enemy_juggernaut.tscn" id="8_awrha"]
+[ext_resource type="PackedScene" uid="uid://cdhnegksxrn22" path="res://Enemy/enemy_super.tscn" id="9_f23eu"]
+[ext_resource type="AudioStream" uid="uid://dsaj1xn5oc3if" path="res://Audio/Music/battleThemeA.mp3" id="10_w47uh"]
+[ext_resource type="Script" uid="uid://cgl21m8bujh45" path="res://Audio/Music/snd_music.gd" id="11_lo5ox"]
+
+[sub_resource type="Resource" id="Resource_x8knb"]
+script = ExtResource("4_w47uh")
+time_end = 30
+enemy = ExtResource("5_lo5ox")
+enemy_num = 1
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_gnwba"]
+script = ExtResource("4_w47uh")
+time_start = 30
+time_end = 210
+enemy = ExtResource("5_lo5ox")
+enemy_num = 2
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_fvfjj"]
+script = ExtResource("4_w47uh")
+time_start = 60
+time_end = 180
+enemy = ExtResource("6_h2aik")
+enemy_num = 1
+enemy_spawn_delay = 1
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_qj31s"]
+script = ExtResource("4_w47uh")
+time_start = 180
+time_end = 210
+enemy = ExtResource("7_0wqet")
+enemy_num = 1
+enemy_spawn_delay = 2
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_lc1sa"]
+script = ExtResource("4_w47uh")
+time_start = 210
+time_end = 240
+enemy = ExtResource("6_h2aik")
+enemy_num = 2
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_nvqhm"]
+script = ExtResource("4_w47uh")
+time_start = 240
+time_end = 270
+enemy = ExtResource("7_0wqet")
+enemy_num = 1
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_xpbvj"]
+script = ExtResource("4_w47uh")
+time_start = 240
+time_end = 240
+enemy = ExtResource("8_awrha")
+enemy_num = 1
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_ec1wb"]
+script = ExtResource("4_w47uh")
+time_start = 270
+time_end = 300
+enemy = ExtResource("6_h2aik")
+enemy_num = 4
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[sub_resource type="Resource" id="Resource_8safy"]
+script = ExtResource("4_w47uh")
+time_start = 300
+time_end = 300
+enemy = ExtResource("9_f23eu")
+enemy_num = 1
+metadata/_custom_type_script = "uid://cabh720n5vqol"
+
+[node name="World" type="Node2D" unique_id=1842979379]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=2008171448]
+texture_filter = 2
+texture_repeat = 2
+texture = ExtResource("1_62w18")
+region_enabled = true
+region_rect = Rect2(0, 0, 4000, 4000)
+
+[node name="Player" parent="." unique_id=1362125324 instance=ExtResource("2_8a836")]
+
+[node name="EnemySpawner" parent="." unique_id=231270203 instance=ExtResource("3_j8job")]
+spawns = Array[ExtResource("4_w47uh")]([SubResource("Resource_x8knb"), SubResource("Resource_gnwba"), SubResource("Resource_fvfjj"), SubResource("Resource_qj31s"), SubResource("Resource_lc1sa"), SubResource("Resource_nvqhm"), SubResource("Resource_xpbvj"), SubResource("Resource_ec1wb"), SubResource("Resource_8safy")])
+
+[node name="Loot" type="Node2D" parent="." unique_id=2016911901 groups=["loot"]]
+
+[node name="snd_music" type="AudioStreamPlayer" parent="." unique_id=1509497151]
+process_mode = 3
+stream = ExtResource("10_w47uh")
+volume_db = -15.0
+autoplay = true
+script = ExtResource("11_lo5ox")
+
+[connection signal="playerdeath" from="Player" to="snd_music" method="_on_player_playerdeath"]

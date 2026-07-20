@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://djop88uo6ginf"]
+
+[ext_resource type="Script" uid="uid://csjri8v57l4yr" path="res://Utility/hitbox.gd" id="1_mlvce"]
+
+[node name="Hitbox" type="Area2D" unique_id=1206775635 groups=["attack"]]
+script = ExtResource("1_mlvce")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1657460853]
+
+[node name="DisableHitboxTimer" type="Timer" parent="." unique_id=942984434]
+wait_time = 0.5
+one_shot = true
+
+[connection signal="timeout" from="DisableHitboxTimer" to="." method="_on_disable_hitbox_timer_timeout"]

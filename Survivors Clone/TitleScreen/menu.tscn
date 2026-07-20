@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://4shga63tbryt"]
+
+[ext_resource type="FontFile" uid="uid://dx8hw3u0fred3" path="res://Font/tenderness.otf" id="1_2kd3f"]
+[ext_resource type="Script" uid="uid://dleaucy1ol2pt" path="res://TitleScreen/menu.gd" id="1_t4alp"]
+[ext_resource type="PackedScene" uid="uid://b3uowk0fcuict" path="res://Utility/basic_button.tscn" id="2_dmcrl"]
+
+[node name="Menu" type="Control" unique_id=568275429]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t4alp")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1387376656]
+layout_mode = 0
+offset_right = 641.0
+offset_bottom = 361.0
+color = Color(0.6240138, 0.23212555, 0.17027903, 1)
+
+[node name="Label" type="Label" parent="." unique_id=622019474]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 100.0
+theme_override_fonts/font = ExtResource("1_2kd3f")
+theme_override_font_sizes/font_size = 72
+text = "Survivor Clone"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="btn_play" parent="." unique_id=139678393 instance=ExtResource("2_dmcrl")]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 250.0
+offset_right = 360.0
+offset_bottom = 280.0
+text = "Play"
+
+[node name="btn_exit" parent="." unique_id=445495883 instance=ExtResource("2_dmcrl")]
+layout_mode = 0
+offset_left = 280.0
+offset_top = 290.0
+offset_right = 360.0
+offset_bottom = 320.0
+text = "Exit"
+
+[connection signal="click_end" from="btn_play" to="." method="_on_btn_play_click_end"]
+[connection signal="click_end" from="btn_exit" to="." method="_on_btn_exit_click_end"]
